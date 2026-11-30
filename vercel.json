@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/descargas/:archivo*", "destination": "https://descargas.reos.ar/descargas/:archivo*" },
+    { "source": "/privacidad", "destination": "https://descargas.reos.ar/privacidad" },
+    { "source": "/terminos", "destination": "https://descargas.reos.ar/terminos" },
+    { "source": "/arrepentimiento", "destination": "https://descargas.reos.ar/arrepentimiento" },
+    { "source": "/legal.css", "destination": "https://descargas.reos.ar/legal.css" }
+  ],
+  "redirects": [
+    { "source": "/:ruta*", "has": [{ "type": "host", "value": "www.reos.ar" }], "destination": "https://reos.ar/:ruta*", "permanent": true }
+  ]
+}
