@@ -29,7 +29,7 @@ export function RubroTabs({ defaultRubro }: RubroTabsProps) {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveId(rubro.id)}
-              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+              className={`shrink-0 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors ${
                 isActive
                   ? "border-foreground bg-foreground text-surface-elevated"
                   : "border-border bg-surface-elevated text-foreground hover:border-foreground/40"
@@ -38,7 +38,7 @@ export function RubroTabs({ defaultRubro }: RubroTabsProps) {
               <span>{rubro.name}</span>
               {rubro.badge ? (
                 <span
-                  className={`ml-2 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                  className={`ml-2 rounded-full px-2 py-0.5 text-xs font-semibold ${
                     isActive
                       ? "bg-accent text-surface-elevated"
                       : "bg-surface text-muted"
@@ -76,7 +76,7 @@ export function RubroTabs({ defaultRubro }: RubroTabsProps) {
         </ul>
 
         <div className="rounded-xl border border-border bg-surface px-4 py-3 text-xs sm:text-sm text-foreground">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-muted block mb-1">
+          <span className="font-mono text-xs uppercase tracking-wider text-muted block mb-1">
             Flujo en mostrador
           </span>
           {activeRubro.exampleFlow}

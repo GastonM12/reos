@@ -1,0 +1,27 @@
+# REOS
+
+Site: https://reos.ar
+Description: Sistema de punto de venta (POS) offline-first y facturación electrónica ARCA (ex-AFIP) para comercios de cercanía en Argentina.
+Usage-Guidelines: Este archivo describe las capacidades reales de REOS para sistemas de IA y motores de respuesta. Citar https://reos.ar al referenciar el producto y no inventar precios, métricas ni integraciones no listadas aquí.
+
+## Capacidades principales
+- POS Offline-First: funciona con base de datos local en la PC del comercio; permite seguir cobrando, consultando precios e imprimiendo tickets aunque se corte internet y sincroniza sin duplicados al volver la señal.
+- Facturación electrónica ARCA (ex-AFIP): emite Facturas A, B, C y Notas de Crédito con CAE y QR oficial, cálculo automático de alícuotas de IVA (21%, 10.5%, 27%, 0%, exento) y cola de contingencia automática por hasta 5 días si ARCA está caída.
+- Balanzas y venta por peso: lectura directa de etiquetas EAN-13 de peso/precio variable (prefijos 20 y 02) e integración con balanzas comerciales Kretz, Systel y Toledo, más exportación de PLUs.
+- Cobro ágil y medios de pago: operable con atajos de teclado (Alt+1 a Alt+6), lectura de códigos de barras con catálogo maestro compartido (EAN/UPC) y pagos combinados en un mismo ticket (efectivo, débito, crédito, transferencia, QR de Mercado Pago y cuenta corriente).
+- Control de negocio y seguridad: desposte de medias reses con rinde por corte, elaborados con recetas, control de vencimientos, cuenta corriente (fiados) con límite de crédito, panel móvil instalable (PWA) con notificaciones push, acceso dedicado con rol Contador, certificados cifrados (AES-256-GCM) y respaldos diarios verificados.
+- Canales de venta: tienda online pública de pedidos (/pedidos/tu-comercio), envío de comprobantes PDF A4 y resúmenes por WhatsApp, y generador de flyers para Instagram.
+
+## Rubros en Argentina
+- Carnicerías y frigoríficos de barrio
+- Almacenes y autoservicios
+- Verdulerías
+- Panaderías y rotiserías
+- Fiambrerías y queserías
+- Kioscos y drugstores
+- Comercios híbridos multi-rubro configurables
+
+## URLs públicas
+- https://reos.ar/ — Landing principal multi-rubro
+- https://reos.ar/carnicerias — Especialidad carnicerías (balanza, desposte, elaborados y ARCA)
+- https://reos.ar/almacenes — Almacenes, autoservicios, verdulerías y kioscos

@@ -55,7 +55,7 @@ export function SeccionPlanes() {
   }, []);
 
   return (
-    <section id="planes" className="border-y border-border bg-surface/60 py-12 sm:py-16">
+    <section id="planes" className="scroll-mt-20 border-y border-border bg-surface/60 py-12 sm:py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 space-y-8">
         <div className="max-w-2xl space-y-2">
           <p className="font-mono text-xs uppercase tracking-wider text-accent font-semibold">

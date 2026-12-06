@@ -176,7 +176,7 @@ function FormularioRegistro() {
       <div className="mx-auto max-w-lg space-y-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-foreground"
+          className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-muted hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Volver a REOS</span>
@@ -233,7 +233,7 @@ function FormularioRegistro() {
                 value={planCodigo}
                 disabled={cargandoPlanes}
                 onChange={(e) => setPlanCodigo(e.target.value)}
-                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm disabled:opacity-60"
+                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-base sm:text-sm disabled:opacity-60"
               >
                 {planes.map((p) => (
                   <option key={p.codigo} value={p.codigo}>
@@ -258,7 +258,7 @@ function FormularioRegistro() {
                 value={nombreLocal}
                 onChange={(e) => setNombreLocal(e.target.value)}
                 placeholder="Ej: Carnicería Don Pepe"
-                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-base sm:text-sm"
               />
             </div>
 
@@ -274,7 +274,7 @@ function FormularioRegistro() {
                 value={cuit}
                 onChange={(e) => setCuit(e.target.value)}
                 placeholder="Ej: 20123456789"
-                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-base sm:text-sm"
               />
             </div>
 
@@ -290,7 +290,7 @@ function FormularioRegistro() {
                 value={telefono}
                 onChange={(e) => setTelefono(e.target.value)}
                 placeholder="Ej: 1155551234"
-                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-base sm:text-sm"
               />
             </div>
 
@@ -306,7 +306,7 @@ function FormularioRegistro() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="dueno@tulocal.com"
-                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-base sm:text-sm"
               />
             </div>
 
@@ -323,13 +323,13 @@ function FormularioRegistro() {
                   autoComplete="new-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 pr-10 text-sm"
+                  className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 pr-12 text-base sm:text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setMostrarPassword((v) => !v)}
                   aria-label={mostrarPassword ? "Ocultar contraseña" : "Ver contraseña"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-foreground cursor-pointer"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 flex min-h-[44px] min-w-[44px] items-center justify-center text-muted hover:text-foreground cursor-pointer"
                 >
                   {mostrarPassword ? (
                     <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -352,7 +352,7 @@ function FormularioRegistro() {
                 autoComplete="new-password"
                 value={confirmarPassword}
                 onChange={(e) => setConfirmarPassword(e.target.value)}
-                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-base sm:text-sm"
               />
             </div>
 

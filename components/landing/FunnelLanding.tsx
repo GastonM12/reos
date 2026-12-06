@@ -35,7 +35,7 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
       {/* Minimal distraction-free top bar */}
       <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2.5">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-foreground font-display text-sm font-extrabold tracking-tight text-surface-elevated">
               R
             </span>
@@ -51,10 +51,10 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
           <a
             href="#contacto"
             data-cta-position="header"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs sm:text-sm font-semibold text-surface-elevated transition-colors hover:bg-accent-hover"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-surface-elevated transition-colors hover:bg-accent-hover"
           >
             <span>{variant.primaryCta}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
         </div>
       </header>
@@ -67,7 +67,7 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
         >
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
             <div className="space-y-5 lg:col-span-6">
-              <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] font-medium text-foreground">
+              <p className="inline-flex items-center gap-2 rounded-2xl sm:rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs font-medium text-foreground">
                 {variant.eyebrow}
               </p>
 
@@ -151,7 +151,7 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
                 className="flex flex-col justify-between rounded-2xl border border-border bg-surface-elevated p-5 space-y-4"
               >
                 <div className="space-y-2">
-                  <span className="inline-block rounded-md bg-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-foreground">
+                  <span className="inline-block rounded-md bg-surface px-2.5 py-1 font-mono text-xs font-semibold text-foreground">
                     {scene.moment}
                   </span>
                   <h3 className="font-display text-lg font-bold text-foreground">
@@ -175,7 +175,7 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
         <section
           id="como-funciona"
           data-track-section="como_funciona"
-          className="border-y border-border bg-surface/60 py-12 sm:py-16"
+          className="scroll-mt-20 border-y border-border bg-surface/60 py-12 sm:py-16"
         >
           <div className="mx-auto max-w-5xl px-4 sm:px-6 space-y-8">
             <div className="max-w-2xl space-y-2">
@@ -230,7 +230,7 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
                   key={block.tag}
                   className="rounded-2xl border border-border bg-surface-elevated p-5 sm:p-6 space-y-3"
                 >
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-accent font-semibold">
+                  <span className="font-mono text-xs uppercase tracking-wider text-accent font-semibold">
                     {block.tag}
                   </span>
                   <h3 className="font-display text-lg font-bold text-foreground">
@@ -311,7 +311,7 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
         <section
           id="contacto"
           data-track-section="cta_final"
-          className="mx-auto max-w-5xl px-4 pb-16 sm:px-6"
+          className="scroll-mt-20 mx-auto max-w-5xl px-4 pb-16 sm:px-6"
         >
           <div className="rounded-2xl bg-foreground px-6 py-10 sm:px-10 sm:py-12 text-surface-elevated space-y-6">
             <div className="max-w-2xl space-y-3">
@@ -356,12 +356,12 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
             aria-label="Variantes de landing por campaña"
             className="flex flex-wrap items-center gap-3"
           >
-            <span className="font-mono text-[11px] uppercase">Variantes:</span>
+            <span className="font-mono text-xs uppercase">Variantes:</span>
             {allVariants.map((item) => (
               <Link
                 key={item.id}
                 href={item.path}
-                className={`underline-offset-4 hover:underline ${
+                className={`inline-block py-2 underline-offset-4 hover:underline ${
                   item.id === variant.id
                     ? "font-semibold text-foreground underline"
                     : "text-muted"
@@ -375,7 +375,7 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
       </footer>
 
       {/* Mobile sticky bottom CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 backdrop-blur-sm md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-sm md:hidden">
         <a
           href="#contacto"
           data-cta-position="sticky_mobile"

@@ -62,7 +62,7 @@ export const FUNNEL_VARIANTS: Record<VariantId, FunnelVariantConfig> = {
     trustLine: "Funciona sin internet · Contingencia ARCA 5 días · PWA para el dueño",
     defaultRubro: "carniceria",
     previewMode: "carniceria",
-    metaTitle: "REOS — Punto de venta offline-first y facturación ARCA para comercios",
+    metaTitle: "REOS — POS Offline-First y Facturación ARCA en Argentina",
     metaDescription:
       "Cobra en segundos, factura en ARCA con contingencia automática, lee balanzas y controla tu stock aunque se corte internet.",
   },
@@ -80,7 +80,7 @@ export const FUNNEL_VARIANTS: Record<VariantId, FunnelVariantConfig> = {
     trustLine: "Balanza Kretz / Systel / Toledo · Desposte y mermas · Contingencia ARCA",
     defaultRubro: "carniceria",
     previewMode: "carniceria",
-    metaTitle: "REOS Carnicerías — Balanza, desposte, stock y facturación ARCA offline",
+    metaTitle: "REOS Carnicerías — Balanza, desposte y facturación ARCA",
     metaDescription:
       "Sistema de mostrador para carnicerías en Argentina: lectura de balanzas, desposte de medias reses, elaborados con recetas y facturación ARCA sin frenar la fila.",
   },
@@ -98,7 +98,7 @@ export const FUNNEL_VARIANTS: Record<VariantId, FunnelVariantConfig> = {
     trustLine: "Catálogo maestro EAN/UPC · Mercado Pago QR · Fiados con límite",
     defaultRubro: "almacen",
     previewMode: "almacen",
-    metaTitle: "REOS Comercios — POS rápido, catálogo maestro, QR y ARCA sin internet",
+    metaTitle: "REOS Almacenes y Kioscos — POS rápido, QR y ARCA offline",
     metaDescription:
       "Punto de venta para almacenes, autoservicios, verdulerías y kioscos en Argentina. Cobro ágil por teclado, Mercado Pago QR, fiados con límite y facturación ARCA.",
   },
