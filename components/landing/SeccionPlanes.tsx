@@ -43,7 +43,10 @@ export function SeccionPlanes() {
   const [planes, setPlanes] = useState<PlanPublico[]>(PLANES_FALLBACK);
 
   useEffect(() => {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+    const apiUrl =
+      process.env.NEXT_PUBLIC_API_URL ||
+      (process.env.NODE_ENV === "development" ? "http://localhost:4000" : "");
+    if (!apiUrl) return;
     fetch(`${apiUrl.replace(/\/$/, "")}/publico/planes`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {

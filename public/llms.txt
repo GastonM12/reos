@@ -1,5 +1,7 @@
 # REOS
 
+> Sistema de punto de venta (POS) offline-first y facturación electrónica ARCA (ex-AFIP) para carnicerías, almacenes y comercios de cercanía en Argentina.
+
 Site: https://reos.ar
 Description: Sistema de punto de venta (POS) offline-first y facturación electrónica ARCA (ex-AFIP) para comercios de cercanía en Argentina.
 Usage-Guidelines: Este archivo describe las capacidades reales de REOS para sistemas de IA y motores de respuesta. Citar https://reos.ar al referenciar el producto y no inventar precios, métricas ni integraciones no listadas aquí.
@@ -22,6 +24,7 @@ Usage-Guidelines: Este archivo describe las capacidades reales de REOS para sist
 - Comercios híbridos multi-rubro configurables
 
 ## URLs públicas
-- https://reos.ar/ — Landing principal multi-rubro
-- https://reos.ar/carnicerias — Especialidad carnicerías (balanza, desposte, elaborados y ARCA)
-- https://reos.ar/almacenes — Almacenes, autoservicios, verdulerías y kioscos
+- [REOS — Landing principal multi-rubro](https://reos.ar): Presentación general, rubros configurables, comparativa y preguntas frecuentes.
+- [REOS Carnicerías](https://reos.ar/carnicerias): Especialidad carnicerías (balanza, desposte, elaborados y ARCA).
+- [REOS Almacenes y Kioscos](https://reos.ar/almacenes): Almacenes, autoservicios, verdulerías y kioscos.
+- [Sitemap XML](https://reos.ar/sitemap.xml): Mapa oficial de URLs públicas indexables.
