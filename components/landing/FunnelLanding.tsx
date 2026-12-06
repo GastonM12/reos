@@ -16,6 +16,7 @@ import {
   type FunnelVariantConfig,
 } from "@/lib/funnel-variants";
 import { LandingTracker } from "@/components/analytics/LandingTracker";
+import { LogoReos } from "@/components/brand/LogoReos";
 import { FaqAccordion } from "./FaqAccordion";
 import { PosPreview } from "./PosPreview";
 import { RubroTabs } from "./RubroTabs";
@@ -36,8 +37,8 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
       <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex shrink-0 items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-foreground font-display text-sm font-extrabold tracking-tight text-surface-elevated">
-              R
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-[#FAF9F5]">
+              <LogoReos size={22} />
             </span>
             <span className="font-display text-lg font-extrabold tracking-tight text-foreground">
               REOS
@@ -349,8 +350,11 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
       {/* Discreet footer with variant switcher for campaign testing */}
       <footer className="border-t border-border bg-surface/50 py-6">
         <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 text-xs text-muted">
-          <p>
-            REOS · Punto de venta offline-first y facturación electrónica ARCA
+          <p className="flex items-center gap-2">
+            <LogoReos size={20} className="shrink-0" />
+            <span>
+              REOS · Punto de venta offline-first y facturación electrónica ARCA
+            </span>
           </p>
           <nav
             aria-label="Variantes de landing por campaña"

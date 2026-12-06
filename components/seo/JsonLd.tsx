@@ -19,6 +19,7 @@ export function buildOrganizationSchema() {
     "@type": "Organization",
     name: "REOS",
     url: BASE_URL,
+    logo: `${BASE_URL}/icon`,
     description:
       "Sistema de punto de venta offline-first y facturación electrónica ARCA para comercios de cercanía en Argentina.",
   };
@@ -50,6 +51,7 @@ export function buildSoftwareApplicationSchema(options?: {
       "@type": "Organization",
       name: "REOS",
       url: BASE_URL,
+      logo: `${BASE_URL}/icon`,
     },
   };
 }

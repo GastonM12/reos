@@ -1,0 +1,12 @@
+/* Geometría y colores oficiales del isotipo REOS. */
+
+export const COLOR_MARCA = "#D97757";
+export const COLOR_FONDO_ICONO = "#FAF9F5";
+
+export const LOGO_VIEWBOX = "0 0 438 438";
+export const LOGO_TRAZOS = [
+  "M219 414.5A196 196 0 1 1 379.6 330.4C358.4 360.7 325 378 285 375C238 372 208 329 199 207",
+  "M118 161C165 121 210 105 252 105C294 105 318 133 318 169C318 220 273 245 215 253",
+];
+export const LOGO_DIAGONAL = "180,207 221,207 143,345 107,323";
+export const LOGO_GROSOR = 42;

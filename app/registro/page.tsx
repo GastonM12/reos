@@ -11,6 +11,7 @@ import {
   Loader2,
   ShieldCheck,
 } from "lucide-react";
+import { LogoReos } from "@/components/brand/LogoReos";
 
 interface PlanPublico {
   codigo: string;
@@ -174,13 +175,21 @@ function FormularioRegistro() {
   return (
     <div className="min-h-screen bg-background text-foreground py-10 px-4 sm:px-6">
       <div className="mx-auto max-w-lg space-y-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-muted hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Volver a REOS</span>
-        </Link>
+        <div className="flex items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-muted hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Volver a REOS</span>
+          </Link>
+          <div className="flex items-center gap-2">
+            <LogoReos size={22} />
+            <span className="font-display text-sm font-extrabold tracking-tight text-foreground">
+              REOS
+            </span>
+          </div>
+        </div>
 
         <div className="rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8 shadow-sm space-y-6">
           <div className="space-y-1.5">

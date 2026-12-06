@@ -1,4 +1,12 @@
 import { ImageResponse } from "next/og";
+import {
+  COLOR_FONDO_ICONO,
+  COLOR_MARCA,
+  LOGO_DIAGONAL,
+  LOGO_GROSOR,
+  LOGO_TRAZOS,
+  LOGO_VIEWBOX,
+} from "@/lib/brand-logo";
 
 export const alt =
   "REOS — Punto de venta offline-first y facturación ARCA para comercios en Argentina";
@@ -37,16 +45,24 @@ export default function Image() {
                 width: "56px",
                 height: "56px",
                 borderRadius: "14px",
-                backgroundColor: "#d94e28",
-                color: "#ffffff",
+                backgroundColor: COLOR_FONDO_ICONO,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "30px",
-                fontWeight: 800,
               }}
             >
-              R
+              <svg width="42" height="42" viewBox={LOGO_VIEWBOX}>
+                {LOGO_TRAZOS.map((d) => (
+                  <path
+                    key={d}
+                    d={d}
+                    fill="none"
+                    stroke={COLOR_MARCA}
+                    strokeWidth={LOGO_GROSOR}
+                  />
+                ))}
+                <polygon points={LOGO_DIAGONAL} fill={COLOR_MARCA} />
+              </svg>
             </div>
             <div
               style={{
