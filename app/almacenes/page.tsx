@@ -8,6 +8,7 @@ import {
   buildSoftwareApplicationSchema,
 } from "@/components/seo/JsonLd";
 import { FUNNEL_VARIANTS } from "@/lib/funnel-variants";
+import { obtenerPlanesPublicosServer } from "@/lib/planes-server";
 
 const variant = FUNNEL_VARIANTS.almacenes;
 
@@ -41,7 +42,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AlmacenesPage() {
+export default async function AlmacenesPage() {
+  const planesIniciales = await obtenerPlanesPublicosServer();
+
   return (
     <>
       <JsonLd data={buildOrganizationSchema()} />
@@ -58,7 +61,7 @@ export default function AlmacenesPage() {
           { name: "Almacenes", url: "https://reos.ar/almacenes" },
         ])}
       />
-      <FunnelLanding variant={variant} />
+      <FunnelLanding variant={variant} planesIniciales={planesIniciales} />
     </>
   );
 }

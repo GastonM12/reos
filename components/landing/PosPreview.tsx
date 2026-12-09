@@ -1,14 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Smartphone, WifiOff, Monitor, QrCode } from "lucide-react";
+import {
+  CheckCircle2,
+  Smartphone,
+  WifiOff,
+  Monitor,
+  QrCode,
+} from "lucide-react";
 
 interface PosPreviewProps {
   mode: "carniceria" | "almacen";
 }
 
 export function PosPreview({ mode }: PosPreviewProps) {
-  const [view, setView] = useState<"pos" | "pwa">("pos");
+  const [view, setView] = useState<"pos" | "celular">("pos");
 
   const items =
     mode === "carniceria"
@@ -60,7 +66,7 @@ export function PosPreview({ mode }: PosPreviewProps) {
             role="tab"
             aria-selected={view === "pos"}
             onClick={() => setView("pos")}
-            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-2 font-medium transition-colors ${
+            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-2 font-medium transition-colors cursor-pointer ${
               view === "pos"
                 ? "bg-foreground text-surface-elevated"
                 : "text-muted hover:text-foreground"
@@ -72,10 +78,10 @@ export function PosPreview({ mode }: PosPreviewProps) {
           <button
             type="button"
             role="tab"
-            aria-selected={view === "pwa"}
-            onClick={() => setView("pwa")}
-            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-2 font-medium transition-colors ${
-              view === "pwa"
+            aria-selected={view === "celular"}
+            onClick={() => setView("celular")}
+            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-2 font-medium transition-colors cursor-pointer ${
+              view === "celular"
                 ? "bg-foreground text-surface-elevated"
                 : "text-muted hover:text-foreground"
             }`}
@@ -132,7 +138,10 @@ export function PosPreview({ mode }: PosPreviewProps) {
 
           <div className="flex items-center justify-between gap-3 rounded-xl bg-foreground px-4 py-3 text-surface-elevated">
             <div className="flex items-center gap-2 text-xs">
-              <QrCode className="h-4 w-4 text-surface-elevated/80" aria-hidden="true" />
+              <QrCode
+                className="h-4 w-4 text-surface-elevated/80"
+                aria-hidden="true"
+              />
               <span>Ticket térmico + CAE automático al volver señal</span>
             </div>
             <span className="font-mono text-xs font-semibold text-trust-soft">
@@ -145,54 +154,51 @@ export function PosPreview({ mode }: PosPreviewProps) {
           <div className="flex items-center justify-between gap-2">
             <div>
               <p className="font-mono text-xs uppercase tracking-wider text-muted">
-                Panel Dueño · PWA
+                Resumen en tu celular
               </p>
               <p className="text-sm font-semibold text-foreground">
-                Control en tiempo real desde tu celular
+                Seguí ventas, caja y stock sin estar en el local
               </p>
             </div>
             <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-trust-soft px-2.5 py-1 text-xs font-semibold text-trust">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              Push activo
+              En vivo
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
             <div className="rounded-xl border border-border bg-background p-3">
-              <p className="text-xs text-muted">Estado de cajas</p>
+              <p className="text-xs text-muted">Ventas del día</p>
               <p className="mt-1 text-sm font-semibold text-foreground">
-                Turno abierto · Auditable
+                Efectivo, QR y tarjetas
               </p>
             </div>
             <div className="rounded-xl border border-border bg-background p-3">
-              <p className="text-xs text-muted">Contingencia ARCA</p>
+              <p className="text-xs text-muted">Caja abierta</p>
+              <p className="mt-1 text-sm font-semibold text-foreground">
+                Turno actual auditable
+              </p>
+            </div>
+            <div className="rounded-xl border border-border bg-background p-3">
+              <p className="text-xs text-muted">Alertas de stock</p>
+              <p className="mt-1 text-sm font-semibold text-foreground">
+                Mínimos y vencimientos
+              </p>
+            </div>
+            <div className="rounded-xl border border-border bg-background p-3">
+              <p className="text-xs text-muted">Comprobantes ARCA</p>
               <p className="mt-1 text-sm font-semibold text-trust">
-                Sincronización automática
-              </p>
-            </div>
-            <div className="rounded-xl border border-border bg-background p-3">
-              <p className="text-xs text-muted">Stock & Cámara</p>
-              <p className="mt-1 text-sm font-semibold text-foreground">
-                Kardex + alerta mínimo
-              </p>
-            </div>
-            <div className="rounded-xl border border-border bg-background p-3">
-              <p className="text-xs text-muted">Fiados (Cta. Cte.)</p>
-              <p className="mt-1 text-sm font-semibold text-foreground">
-                Tope de deuda por cliente
+                CAE sincronizado al día
               </p>
             </div>
           </div>
 
           <p className="text-xs text-muted">
-            Vista ilustrativa de las pantallas reales del sistema.{" "}
-            <span className="font-medium text-foreground">
-              [COMPLETAR: captura real o video corto del POS]
-            </span>
+            Entrás directo desde el navegador de tu teléfono para revisar cierres
+            de turno, alertas de stock y cuentas corrientes.
           </p>
         </div>
       )}
     </div>
   );
 }
-

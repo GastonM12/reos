@@ -8,6 +8,7 @@ import {
   buildSoftwareApplicationSchema,
 } from "@/components/seo/JsonLd";
 import { FUNNEL_VARIANTS } from "@/lib/funnel-variants";
+import { obtenerPlanesPublicosServer } from "@/lib/planes-server";
 
 const variant = FUNNEL_VARIANTS.carnicerias;
 
@@ -41,7 +42,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function CarniceriasPage() {
+export default async function CarniceriasPage() {
+  const planesIniciales = await obtenerPlanesPublicosServer();
+
   return (
     <>
       <JsonLd data={buildOrganizationSchema()} />
@@ -58,7 +61,7 @@ export default function CarniceriasPage() {
           { name: "Carnicerías", url: "https://reos.ar/carnicerias" },
         ])}
       />
-      <FunnelLanding variant={variant} />
+      <FunnelLanding variant={variant} planesIniciales={planesIniciales} />
     </>
   );
 }

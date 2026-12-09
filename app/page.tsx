@@ -7,6 +7,7 @@ import {
   buildSoftwareApplicationSchema,
 } from "@/components/seo/JsonLd";
 import { FUNNEL_VARIANTS } from "@/lib/funnel-variants";
+import { obtenerPlanesPublicosServer } from "@/lib/planes-server";
 
 const variant = FUNNEL_VARIANTS.general;
 
@@ -31,7 +32,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const planesIniciales = await obtenerPlanesPublicosServer();
+
   return (
     <>
       <JsonLd data={buildOrganizationSchema()} />
@@ -42,7 +45,7 @@ export default function HomePage() {
         })}
       />
       <JsonLd data={buildFaqSchema()} />
-      <FunnelLanding variant={variant} />
+      <FunnelLanding variant={variant} planesIniciales={planesIniciales} />
     </>
   );
 }

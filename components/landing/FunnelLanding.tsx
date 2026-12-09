@@ -1,20 +1,17 @@
-import Link from "next/link";
 import {
   ArrowRight,
   Check,
-  MessageCircle,
   ShieldCheck,
   WifiOff,
 } from "lucide-react";
 import {
   COMPARISON_ROWS,
-  CONTACT_PLACEHOLDER,
   FEATURE_BLOCKS,
-  FUNNEL_VARIANTS,
   PAIN_SECTIONS,
   THREE_STEPS,
   type FunnelVariantConfig,
 } from "@/lib/funnel-variants";
+import type { PlanPublico } from "@/lib/planes";
 import { LandingTracker } from "@/components/analytics/LandingTracker";
 import { LogoReos } from "@/components/brand/LogoReos";
 import { FaqAccordion } from "./FaqAccordion";
@@ -24,10 +21,13 @@ import { SeccionPlanes } from "./SeccionPlanes";
 
 interface FunnelLandingProps {
   variant: FunnelVariantConfig;
+  planesIniciales?: PlanPublico[];
 }
 
-export function FunnelLanding({ variant }: FunnelLandingProps) {
-  const allVariants = Object.values(FUNNEL_VARIANTS);
+export function FunnelLanding({
+  variant,
+  planesIniciales = [],
+}: FunnelLandingProps) {
   const painSection = PAIN_SECTIONS[variant.id];
 
   return (
@@ -45,12 +45,12 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
             </span>
             <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-trust-soft px-2.5 py-0.5 text-xs font-medium text-trust">
               <WifiOff className="h-3 w-3" aria-hidden="true" />
-              Offline-First · ARCA
+              Sin internet · ARCA
             </span>
           </div>
 
           <a
-            href="#contacto"
+            href="#planes"
             data-cta-position="header"
             className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-surface-elevated transition-colors hover:bg-accent-hover"
           >
@@ -82,12 +82,12 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
 
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
                 <a
-                  href="#contacto"
+                  href="#planes"
                   data-cta-position="hero"
                   className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-base font-semibold text-surface-elevated shadow-sm transition-colors hover:bg-accent-hover"
                 >
-                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
                   <span>{variant.primaryCta}</span>
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </a>
                 <a
                   href="#como-funciona"
@@ -119,7 +119,7 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
                 Multi-rubro configurable
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                Activa solo lo que usa tu mostrador
+                Activá solo lo que usa tu mostrador
               </h2>
               <p className="text-sm sm:text-base text-muted">
                 Si tenés un almacén, no ves pantallas de carnicería. Si tenés un
@@ -184,7 +184,7 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
                 Puesta en marcha simple
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                Empezás en 3 pasos, sin freno en el local
+                Empezás en 3 pasos, sin frenar el local
               </h2>
             </div>
 
@@ -259,14 +259,14 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
           {/* Comparativa compacta */}
           <div className="space-y-4">
             <h3 className="font-display text-xl sm:text-2xl font-bold text-foreground">
-              Por qué REOS frente a un POS web genérico
+              Por qué REOS frente a un sistema web genérico
             </h3>
             <div className="overflow-x-auto rounded-2xl border border-border bg-surface-elevated">
               <table className="w-full min-w-[540px] text-left text-sm">
                 <thead className="border-b border-border bg-surface text-xs uppercase font-mono text-muted">
                   <tr>
                     <th className="px-4 py-3">Situación</th>
-                    <th className="px-4 py-3">POS web genérico</th>
+                    <th className="px-4 py-3">Sistema web genérico</th>
                     <th className="px-4 py-3 text-foreground">REOS</th>
                   </tr>
                 </thead>
@@ -289,7 +289,7 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
         </section>
 
         {/* 6. PLANES Y SUSCRIPCIÓN */}
-        <SeccionPlanes />
+        <SeccionPlanes planesIniciales={planesIniciales} />
 
         {/* 7. FAQ (Manejo de objeciones) */}
         <section
@@ -308,9 +308,9 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
           <FaqAccordion />
         </section>
 
-        {/* 8. CTA FINAL (Cierre del embudo) */}
+        {/* 8. CTA FINAL (Cierre directo a planes) */}
         <section
-          id="contacto"
+          id="empezar"
           data-track-section="cta_final"
           className="scroll-mt-20 mx-auto max-w-5xl px-4 pb-16 sm:px-6"
         >
@@ -318,62 +318,76 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
             <div className="max-w-2xl space-y-3">
               <div className="inline-flex items-center gap-2 rounded-full bg-surface-elevated/10 px-3 py-1 text-xs font-medium text-surface-elevated">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                <span>{CONTACT_PLACEHOLDER.offerNote}</span>
+                <span>
+                  Activación online · Modo pruebas ARCA incluido sin emitir
+                  facturas reales
+                </span>
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Proba REOS en tu mostrador sin frenar tus ventas
+                Probá REOS en tu mostrador sin frenar tus ventas
               </h2>
               <p className="text-sm sm:text-base text-surface-elevated/80">
-                Te mostramos el sistema funcionando en vivo para tu rubro,
-                conectamos tu balanza y probamos facturación en homologación
-                ARCA.
+                Elegí tu plan, creá tu cuenta y dejá listo tu comercio paso a
+                paso. Podés cargar productos y probar la facturación ARCA en
+                homologación antes de emitir comprobantes en vivo.
               </p>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
-                href={CONTACT_PLACEHOLDER.whatsappUrl}
+                href="#planes"
                 data-cta-position="final"
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-base font-semibold text-surface-elevated transition-colors hover:bg-accent-hover"
               >
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                <span>{variant.primaryCta}</span>
+                <span>Elegir mi plan</span>
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </a>
-              <span className="font-mono text-xs text-surface-elevated/75">
-                {CONTACT_PLACEHOLDER.whatsappLabel}
+              <span className="text-xs text-surface-elevated/75">
+                Suscripción mensual vía Mercado Pago · Cambiás o cancelás cuando
+                quieras.
               </span>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Discreet footer with variant switcher for campaign testing */}
+      {/* Clean minimal footer */}
       <footer className="border-t border-border bg-surface/50 py-6">
         <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 text-xs text-muted">
           <p className="flex items-center gap-2">
             <LogoReos size={20} className="shrink-0" />
             <span>
-              REOS · Punto de venta offline-first y facturación electrónica ARCA
+              REOS · Sistema de mostrador sin internet y facturación ARCA
             </span>
           </p>
           <nav
-            aria-label="Variantes de landing por campaña"
-            className="flex flex-wrap items-center gap-3"
+            aria-label="Enlaces legales y navegación"
+            className="flex flex-wrap items-center gap-4"
           >
-            <span className="font-mono text-xs uppercase">Variantes:</span>
-            {allVariants.map((item) => (
-              <Link
-                key={item.id}
-                href={item.path}
-                className={`inline-block py-2 underline-offset-4 hover:underline ${
-                  item.id === variant.id
-                    ? "font-semibold text-foreground underline"
-                    : "text-muted"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            <a
+              href="#planes"
+              className="py-1 text-muted underline-offset-4 hover:text-foreground hover:underline"
+            >
+              Planes
+            </a>
+            <a
+              href="/terminos"
+              className="py-1 text-muted underline-offset-4 hover:text-foreground hover:underline"
+            >
+              Términos
+            </a>
+            <a
+              href="/privacidad"
+              className="py-1 text-muted underline-offset-4 hover:text-foreground hover:underline"
+            >
+              Privacidad
+            </a>
+            <a
+              href="/arrepentimiento"
+              className="py-1 text-muted underline-offset-4 hover:text-foreground hover:underline"
+            >
+              Botón de arrepentimiento
+            </a>
           </nav>
         </div>
       </footer>
@@ -381,15 +395,14 @@ export function FunnelLanding({ variant }: FunnelLandingProps) {
       {/* Mobile sticky bottom CTA */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-sm md:hidden">
         <a
-          href="#contacto"
+          href="#planes"
           data-cta-position="sticky_mobile"
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-surface-elevated shadow-sm"
         >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>{variant.primaryCta}</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
     </div>
   );
 }
-

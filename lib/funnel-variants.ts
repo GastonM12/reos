@@ -34,50 +34,39 @@ export interface RubroItem {
   exampleFlow: string;
 }
 
-export const CONTACT_PLACEHOLDER = {
-  whatsappUrl: "#completar-whatsapp",
-  whatsappLabel: "[COMPLETAR: WhatsApp comercial o link de agenda]",
-  offerNote:
-    "Configuración asistida y prueba en homologación ARCA sin emitir comprobantes reales.",
-  pricingNote:
-    "[COMPLETAR: Planes y precios mensuales en ARS, qué incluye cada plan y si se cobra por sucursal/caja]",
-  offerDetail:
-    "[COMPLETAR: Oferta de entrada — ej. demo en vivo de 15 min, prueba gratis de X días o carga inicial incluida]",
-  socialProof:
-    "[COMPLETAR: Prueba social real — logos o nombres de comercios activos, testimonios reales o cantidad verificable de tickets/locales]",
-};
-
 export const FUNNEL_VARIANTS: Record<VariantId, FunnelVariantConfig> = {
   general: {
     id: "general",
     path: "/",
     label: "Multi-rubro (General)",
-    eyebrow: "POS Offline-First + Facturación ARCA para comercios en Argentina",
+    eyebrow: "Sistema de caja sin internet + Facturación ARCA para Argentina",
     headline:
-      "Cobra en segundos, factura en ARCA y controla tu stock incluso cuando se corta internet.",
+      "Cobrá en segundos, facturá en ARCA y controlá tu stock aunque se corte internet.",
     subheadline:
-      "Sistema de mostrador para carnicerías, almacenes, verdulerías y comercios de barrio. Factura A, B y C con CAE, lee balanzas, cobra con QR de Mercado Pago y mira tus cajas desde el celular.",
-    primaryCta: "Pedir una demo en vivo",
-    secondaryCta: "Ver cómo funciona en 2 minutos",
-    trustLine: "Funciona sin internet · Contingencia ARCA 5 días · PWA para el dueño",
+      "Hecho para carnicerías, almacenes, verdulerías y comercios de barrio. Emití facturas A, B y C con CAE, leé etiquetas de balanza, cobrá con QR de Mercado Pago y seguí tus cajas desde el celular.",
+    primaryCta: "Ver planes y empezar",
+    secondaryCta: "Cómo funciona",
+    trustLine:
+      "Funciona sin internet · Contingencia ARCA 5 días · Resumen en tu celular",
     defaultRubro: "carniceria",
     previewMode: "carniceria",
-    metaTitle: "REOS — POS Offline-First y Facturación ARCA en Argentina",
+    metaTitle: "REOS — Sistema de mostrador sin internet y Facturación ARCA",
     metaDescription:
-      "Cobra en segundos, factura en ARCA con contingencia automática, lee balanzas y controla tu stock aunque se corte internet.",
+      "Cobrá en segundos, facturá en ARCA con contingencia automática, leé balanzas y controlá tu stock aunque se corte internet.",
   },
   carnicerias: {
     id: "carnicerias",
     path: "/carnicerias",
     label: "Especialidad Carnicerías",
-    eyebrow: "POS Offline-First hecho para Carnicerías y Frigoríficos de barrio",
+    eyebrow: "Sistema de mostrador para Carnicerías y Frigoríficos de barrio",
     headline:
-      "El sistema de mostrador y facturación hecho para carnicerías: balanza, desposte, ARCA y caja en un solo lugar.",
+      "Balanza, desposte, facturación ARCA y caja en un solo mostrador para tu carnicería.",
     subheadline:
-      "Lee etiquetas de balanza al instante, calcula el rinde real de cada media res, descuenta insumos de elaborados y sigue cobrando aunque se corte internet o se caiga ARCA.",
-    primaryCta: "Pedir demo para mi carnicería",
-    secondaryCta: "Ver cómo funciona en 2 minutos",
-    trustLine: "Balanza Kretz / Systel / Toledo · Desposte y mermas · Contingencia ARCA",
+      "Leé etiquetas de balanza al instante, calculá el rinde real de cada media res, descontá insumos de elaborados y seguí cobrando aunque se corte internet o se caiga ARCA.",
+    primaryCta: "Ver planes para carnicería",
+    secondaryCta: "Cómo funciona",
+    trustLine:
+      "Balanza Kretz / Systel / Toledo · Desposte y mermas · Contingencia ARCA",
     defaultRubro: "carniceria",
     previewMode: "carniceria",
     metaTitle: "REOS Carnicerías — Balanza, desposte y facturación ARCA",
@@ -88,19 +77,20 @@ export const FUNNEL_VARIANTS: Record<VariantId, FunnelVariantConfig> = {
     id: "almacenes",
     path: "/almacenes",
     label: "Almacenes, Verdulerías y Kioscos",
-    eyebrow: "POS Offline-First para Almacenes, Autoservicios, Verdulerías y Kioscos",
+    eyebrow: "Sistema de caja para Almacenes, Autoservicios, Verdulerías y Kioscos",
     headline:
       "Que un corte de internet o una caída de ARCA nunca más te frene la fila en el mostrador.",
     subheadline:
-      "Escanea códigos de barras en segundos con catálogo maestro compartido, acepta pagos combinados con QR de Mercado Pago, controla fiados con tope y vence la mercadería antes de perderla.",
-    primaryCta: "Pedir demo para mi comercio",
-    secondaryCta: "Ver cómo funciona en 2 minutos",
-    trustLine: "Catálogo maestro EAN/UPC · Mercado Pago QR · Fiados con límite",
+      "Escaneá códigos de barras en segundos con catálogo maestro compartido, aceptá pagos combinados con QR de Mercado Pago, controlá fiados con tope y recibí alertas de vencimiento antes de perder mercadería.",
+    primaryCta: "Ver planes y empezar",
+    secondaryCta: "Cómo funciona",
+    trustLine:
+      "Catálogo maestro EAN/UPC · Mercado Pago QR · Fiados con límite",
     defaultRubro: "almacen",
     previewMode: "almacen",
-    metaTitle: "REOS Almacenes y Kioscos — POS rápido, QR y ARCA offline",
+    metaTitle: "REOS Almacenes y Kioscos — Caja rápida, QR y ARCA sin internet",
     metaDescription:
-      "Punto de venta para almacenes, autoservicios, verdulerías y kioscos en Argentina. Cobro ágil por teclado, Mercado Pago QR, fiados con límite y facturación ARCA.",
+      "Sistema de caja para almacenes, autoservicios, verdulerías y kioscos en Argentina. Cobro ágil por teclado, Mercado Pago QR, fiados con límite y facturación ARCA.",
   },
 };
 
@@ -115,10 +105,10 @@ export const RUBROS: RubroItem[] = [
       "Lectura directa de balanzas (EAN-13 prefijos 20/02, Kretz, Systel y Toledo)",
       "Desposte de medias reses por carnicero con rinde y costo real por corte",
       "Elaborados con recetas (descuenta materia prima y suma producto terminado)",
-      "Control físico de cámara y kardex en tiempo real",
+      "Control físico de cámara y movimientos de stock en tiempo real",
     ],
     exampleFlow:
-      "Entra la media res → registras el desposte → la balanza etiqueta el corte → el mostrador cobra y factura en segundos.",
+      "Entra la media res → registrás el desposte → la balanza etiqueta el corte → el mostrador cobra y factura en segundos.",
   },
   {
     id: "almacen",
@@ -127,12 +117,12 @@ export const RUBROS: RubroItem[] = [
       "Alta rápida de productos y cobro veloz en hora pico sin soltar el teclado.",
     modules: [
       "Lectura rápida de código de barras y atajos de teclado (Alt+1 a Alt+6)",
-      "Catálogo maestro compartido: escaneas un EAN/UPC y autocompleta los datos",
+      "Catálogo maestro compartido: escaneás un EAN/UPC y autocompleta los datos",
       "Compras a proveedores con carga de factura, IVA/percepciones y costo real",
       "Control de vencimientos y alertas de stock mínimo",
     ],
     exampleFlow:
-      "Escaneas mercadería nueva → REOS trae nombre y datos del catálogo maestro → actualizas precio y ya está a la venta.",
+      "Escaneás mercadería nueva → REOS trae nombre y datos del catálogo maestro → actualizás el precio y ya está a la venta.",
   },
   {
     id: "verduleria",
@@ -145,13 +135,13 @@ export const RUBROS: RubroItem[] = [
       "Pagos combinados en el mismo ticket (efectivo + transferencia + Mercado Pago QR)",
     ],
     exampleFlow:
-      "Pesas en balanza o seleccionas PLU rápido → cobras mitad efectivo y mitad QR → sale ticket térmico al instante.",
+      "Pesás en balanza o elegís el PLU rápido → cobrás mitad efectivo y mitad QR → sale ticket térmico al instante.",
   },
   {
     id: "panaderia",
     name: "Panadería / Rotisería",
     summary:
-      "Controla insumos de producción propia, venta por peso y pedidos del día.",
+      "Controlá insumos de producción propia, venta por peso y pedidos del día.",
     modules: [
       "Recetas de elaboración propia con descuento automático de insumos",
       "Venta por peso con balanza y tickets térmicos",
@@ -159,7 +149,7 @@ export const RUBROS: RubroItem[] = [
       "Control de vencimientos y compras a proveedores",
     ],
     exampleFlow:
-      "Cargas la producción del día → se descuentan harina e insumos → vendes en mostrador o recibís pedidos por link.",
+      "Cargás la producción del día → se descuentan harina e insumos → vendés en mostrador o recibís pedidos por link.",
   },
   {
     id: "fiambreria",
@@ -167,12 +157,12 @@ export const RUBROS: RubroItem[] = [
     summary:
       "Etiquetas de peso y precio variable sin tipear decimales en cada venta.",
     modules: [
-      "Lectura automática de etiquetas EAN-13 de peso/precio variable",
+      "Lectura automática de etiquetas EAN-13 de peso o precio variable",
       "Control de vencimientos por lote o mercadería sensible",
       "Compras a proveedores y cuenta corriente con límite para clientes frecuentes",
     ],
     exampleFlow:
-      "Feteas y etiquetas en balanza → lees el código en caja → cero errores de tipeo en gramos o importes.",
+      "Feteás y etiquetás en balanza → leés el código en caja → cero errores de tipeo en gramos o importes.",
   },
   {
     id: "kiosco",
@@ -185,17 +175,17 @@ export const RUBROS: RubroItem[] = [
       "Catálogo maestro compartido y control de vencimientos",
     ],
     exampleFlow:
-      "Cambias de turno en 1 minuto → cada cajero rinde su caja con registro de efectivo, débito, transferencia y QR.",
+      "Cambiás de turno en 1 minuto → cada cajero rinde su caja con registro de efectivo, débito, transferencia y QR.",
   },
   {
     id: "hibrido",
     name: "Comercio híbrido",
     summary:
-      "¿Tenés autoservicio + carnicería + verdulería? Combina rubros en una sola caja sin pagar ni ver pantallas de sobra.",
+      "¿Tenés autoservicio, carnicería y verdulería juntos? Combiná rubros en una sola caja sin pantallas de sobra.",
     modules: [
-      "Activas o desactivas módulos por empresa (balanza, desposte, elaborados, vencimientos)",
+      "Activás o desactivás módulos por comercio (balanza, desposte, elaborados, vencimientos)",
       "Un solo ticket puede mezclar productos por código de barras y cortes por peso",
-      "Panel único para el dueño y exportaciones ordenadas para el contador",
+      "Resumen único en tu celular y exportaciones ordenadas para el contador",
     ],
     exampleFlow:
       "El cliente lleva carne pesada, gaseosa con código de barras y pan → todo sale en un único ticket y una sola factura ARCA.",
@@ -314,21 +304,21 @@ export const PAIN_SECTIONS: Record<VariantId, PainSectionConfig> = {
 export const THREE_STEPS = [
   {
     step: "01",
-    title: "Configuras tu rubro y certificados ARCA",
+    title: "Elegís tu plan y configurás tu rubro",
     detail:
-      "Activas solo los módulos que usa tu comercio (puedes probar todo primero en modo homologación sin emitir facturas reales).",
+      "Activás solo los módulos que usa tu local. Podés probar todo primero en modo homologación ARCA sin emitir facturas reales.",
   },
   {
     step: "02",
-    title: "Cargas tu catálogo en minutos",
+    title: "Cargás tu catálogo en minutos",
     detail:
-      "Escaneas códigos de barras con el catálogo maestro compartido o importas tus PLUs de balanza Kretz, Systel o Toledo.",
+      "Escaneás códigos de barras con el catálogo maestro compartido o importás tus PLUs de balanza Kretz, Systel o Toledo.",
   },
   {
     step: "03",
-    title: "Vendes en mostrador y controlas desde el celular",
+    title: "Vendés en mostrador y mirás todo desde tu celular",
     detail:
-      "Tickets térmicos, CAE oficial, Mercado Pago QR, fiados con límite y notificaciones en vivo en el panel móvil (PWA).",
+      "Tickets térmicos, CAE oficial, Mercado Pago QR, fiados con límite y resumen en vivo de cajas y ventas en tu teléfono.",
   },
 ];
 
@@ -352,17 +342,17 @@ export const FEATURE_BLOCKS = [
     ],
   },
   {
-    tag: "Control de dueño & Contador",
-    title: "Plata, stock y sucursales auditados desde el celular",
+    tag: "Control del dueño & Contador",
+    title: "Plata, stock y sucursales auditados desde tu celular",
     points: [
-      "Panel web instalable en el celular (PWA) con ventas, cajas, reportes y notificaciones push en tiempo real.",
+      "Resumen en tu celular con ventas del día, cajas abiertas, reportes y alertas en tiempo real sin instalar nada aparte.",
       "Cuenta corriente (fiados) con límite de crédito, bloqueo al superar el tope y envío de resumen por WhatsApp.",
       "Acceso dedicado con rol Contador, exportaciones configurables, certificados cifrados (AES-256-GCM) y respaldos diarios verificados.",
     ],
   },
   {
     tag: "Canales de venta",
-    title: "Vende también fuera del mostrador",
+    title: "Vendé también fuera del mostrador",
     points: [
       "Tienda pública de pedidos online con link propio (/pedidos/tu-comercio).",
       "Envío de comprobantes PDF A4 y resúmenes de deuda directo por WhatsApp.",
@@ -375,7 +365,7 @@ export const COMPARISON_ROWS = [
   {
     topic: "Corte de internet",
     generic: "Se cuelga o deja de vender",
-    reos: "Offline-first real con base local y sincronización sin duplicados",
+    reos: "Funciona en la PC del local sin internet y sincroniza sin duplicados",
   },
   {
     topic: "ARCA caída",
@@ -402,11 +392,23 @@ export const COMPARISON_ROWS = [
 export const FAQ_ITEMS = [
   {
     q: "¿Qué pasa si se corta internet en el local?",
-    a: "Seguís cobrando, imprimiendo tickets y consultando precios normalmente porque REOS funciona con base de datos local. Cuando vuelve la conexión, las ventas se sincronizan solas en orden y sin duplicarse.",
+    a: "Seguís cobrando, imprimiendo tickets y consultando precios normalmente porque REOS guarda todo en la PC del local. Cuando vuelve la conexión, las ventas se sincronizan solas en orden y sin duplicarse.",
   },
   {
     q: "¿Y si ARCA está caída al momento de facturar?",
     a: "La venta no se detiene. Queda registrada en el mostrador y entra en una cola automática de contingencia que detecta cuando ARCA responde y emite los CAE pendientes dentro de la ventana legal de 5 días.",
+  },
+  {
+    q: "¿Qué PC necesito para usar REOS en el mostrador?",
+    a: "Cualquier computadora con Windows (Windows 10 u 11) alcanza para correr la caja del local y conectar tu lectora de códigos de barras, balanza e impresora térmica. El resumen del dueño lo mirás desde el navegador de tu celular.",
+  },
+  {
+    q: "¿Hay permanencia mínima? ¿Cómo cambio o cancelo mi plan?",
+    a: "No hay permanencia ni contratos largos. La suscripción es mensual por Mercado Pago y podés cambiar de plan o cancelar directamente desde la app cuando quieras.",
+  },
+  {
+    q: "¿Puedo probar la facturación ARCA antes de emitir comprobantes reales?",
+    a: "Sí. Antes de facturar en vivo podés usar el modo pruebas (homologación ARCA) para cargar tu catálogo, practicar ventas y revisar tus tickets sin emitir comprobantes fiscales reales.",
   },
   {
     q: "¿Sirve con mi balanza actual?",
@@ -414,7 +416,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Tengo carnicería y verdulería (o almacén) juntos, ¿me sirve?",
-    a: "Sí. REOS funciona en modo multi-rubro configurable: podés combinar rubros en la misma empresa y activar solo los módulos que usás (balanza, desposte, elaborados, proveedores, vencimientos) en una sola caja.",
+    a: "Sí. REOS funciona en modo multi-rubro configurable: podés combinar rubros en el mismo local y activar solo los módulos que usás (balanza, desposte, elaborados, proveedores, vencimientos) en una sola caja.",
   },
   {
     q: "¿Cómo protege mis certificados de ARCA y mis datos?",
@@ -425,4 +427,3 @@ export const FAQ_ITEMS = [
     a: "Sí. Podés invitar a tu estudio contable con un rol dedicado de Contador para que consulte comprobantes, compras y descargue exportaciones configurables.",
   },
 ];
-
