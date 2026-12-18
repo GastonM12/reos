@@ -32,7 +32,8 @@ type CampoRegistro =
   | "cuit"
   | "telefono"
   | "email"
-  | "password";
+  | "password"
+  | "confirmarPassword";
 
 function esCuitValido(valor: string): boolean {
   const limpio = valor.replace(/\D/g, "");
@@ -100,6 +101,7 @@ export function RegistroClient({ planesIniciales = [] }: RegistroClientProps) {
   const [telefono, setTelefono] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmarPassword, setConfirmarPassword] = useState("");
   const [mostrarPassword, setMostrarPassword] = useState(false);
 
   const [enviando, setEnviando] = useState(false);
@@ -114,6 +116,7 @@ export function RegistroClient({ planesIniciales = [] }: RegistroClientProps) {
   const telefonoRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
+  const confirmarPasswordRef = useRef<HTMLInputElement>(null);
 
   const apiBase = obtenerApiUrlPublica();
 
@@ -196,6 +199,7 @@ export function RegistroClient({ planesIniciales = [] }: RegistroClientProps) {
       { campo: "telefono", el: telefonoRef.current },
       { campo: "email", el: emailRef.current },
       { campo: "password", el: passwordRef.current },
+      { campo: "confirmarPassword", el: confirmarPasswordRef.current },
     ];
 
     for (const item of orden) {
@@ -238,6 +242,13 @@ export function RegistroClient({ planesIniciales = [] }: RegistroClientProps) {
     if (password.length < 6) {
       nuevosErrores.password =
         "La contraseña debe tener al menos 6 caracteres.";
+    }
+    if (!confirmarPassword) {
+      nuevosErrores.confirmarPassword =
+        "Confirmá tu contraseña para continuar.";
+    } else if (password !== confirmarPassword) {
+      nuevosErrores.confirmarPassword =
+        "Las contraseñas no coinciden. Verificá ambas antes de continuar.";
     }
 
     if (Object.keys(nuevosErrores).length > 0) {
@@ -653,6 +664,7 @@ export function RegistroClient({ planesIniciales = [] }: RegistroClientProps) {
                   onChange={(e) => {
                     setPassword(e.target.value);
                     limpiarErrorCampo("password");
+                    limpiarErrorCampo("confirmarPassword");
                   }}
                   aria-invalid={Boolean(erroresCampos.password)}
                   aria-describedby={
@@ -688,6 +700,48 @@ export function RegistroClient({ planesIniciales = [] }: RegistroClientProps) {
                   className="text-xs font-medium text-red-700"
                 >
                   {erroresCampos.password}
+                </p>
+              )}
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="registro-confirmar-password"
+                className="block text-xs font-semibold"
+              >
+                Confirmar contraseña *
+              </label>
+              <input
+                ref={confirmarPasswordRef}
+                id="registro-confirmar-password"
+                required
+                type={mostrarPassword ? "text" : "password"}
+                minLength={6}
+                autoComplete="new-password"
+                value={confirmarPassword}
+                onChange={(e) => {
+                  setConfirmarPassword(e.target.value);
+                  limpiarErrorCampo("confirmarPassword");
+                }}
+                aria-invalid={Boolean(erroresCampos.confirmarPassword)}
+                aria-describedby={
+                  erroresCampos.confirmarPassword
+                    ? "error-registro-confirmar-password"
+                    : undefined
+                }
+                className={`w-full rounded-xl border bg-background px-3.5 py-2.5 text-base sm:text-sm ${
+                  erroresCampos.confirmarPassword
+                    ? "border-red-400"
+                    : "border-border"
+                }`}
+              />
+              {erroresCampos.confirmarPassword && (
+                <p
+                  id="error-registro-confirmar-password"
+                  role="alert"
+                  className="text-xs font-medium text-red-700"
+                >
+                  {erroresCampos.confirmarPassword}
                 </p>
               )}
             </div>
